@@ -40,7 +40,7 @@ function renderEvidence() {
 }
 
 function resultList(rows, rejected) {
-  return rows.map(row=>`<button class="entry" data-id="${text(row.id)}" aria-pressed="false"><span><strong>${text(row.title)}</strong><small>${text(row.id)} · ${text(row.group)}</small></span><b>${rejected ? text(row.reasons[0]) : String(row.rank).padStart(2,'0')}</b></button>`).join('');
+  return rows.map(row=>{const key=!rejected&&row.evidence?.key_label?` · ${text(row.evidence.key_label)}`:'';return `<button class="entry" data-id="${text(row.id)}" aria-pressed="false"><span><strong>${text(row.title)}</strong><small>${text(row.id)} · ${text(row.group)}${key}</small></span><b>${rejected ? text(row.reasons[0]) : String(row.rank).padStart(2,'0')}</b></button>`;}).join('');
 }
 
 function render(data) {

@@ -1,6 +1,6 @@
 from collections import Counter
 from .contracts import VoiceDecision, Eligibility
-from .rules import screen,collection_requirements
+from .rules import screen,choose_key,collection_requirements
 
 
 def verdict(brief,record,hit):
@@ -11,6 +11,8 @@ def verdict(brief,record,hit):
              'relevance':hit.relevance,'business_row':facts,'evidence':annotated}
     if why:
         annotated['review_requirements']=collection_requirements(facts,brief,annotated)
+    else:
+        annotated.update(choose_key(facts,brief))
     return VoiceDecision(reasons=tuple(dict.fromkeys(why)),**payload)
 
 

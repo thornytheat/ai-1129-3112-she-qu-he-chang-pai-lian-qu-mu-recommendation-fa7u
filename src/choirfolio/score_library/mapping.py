@@ -18,6 +18,7 @@ SCHEMA = {'genre': ['text'],
  'license': 'text',
  'unison': 'number',
  'language': 'text'}
+OPTIONAL_DEFAULTS = {'transpose_limit': 0, 'rekey_minutes': 0}
 
 
 def utc(value):
@@ -53,7 +54,10 @@ def record(key, payload, published, start, end):
     details=payload.get('facts')
     if not isinstance(details,dict) or any(not matches(details.get(field),typ) for field,typ in SCHEMA.items()):
         raise ValueError('业务字段缺失或类型异常')
+    if any(not matches(details.get(field,default),'int') for field,default in OPTIONAL_DEFAULTS.items()):
+        raise ValueError('业务字段缺失或类型异常')
     clean={field:details[field] for field in SCHEMA}
+    clean.update({field:details.get(field,default) for field,default in OPTIONAL_DEFAULTS.items()})
     errors=verify_facts(clean)
     if errors:
         raise ValueError('、'.join(errors))
@@ -131,5 +135,7 @@ def verify_facts(score_sheet):
     checks=[(0<=score_sheet['floor']<=score_sheet['ceiling']<=127,'谱面音域有误'),
             (set(score_sheet['parts'])<=set('SATB') and bool(score_sheet['parts']),'未知声部'),
             (0<=score_sheet['unison']<=1,'同度比例有误'),
-            (score_sheet['license'] in ('团内','公开'),'授权值非法')]
+            (score_sheet['license'] in ('团内','公开'),'授权值非法'),
+            (score_sheet['transpose_limit']<=12,'移调许可超出 12 半音'),
+            (score_sheet['rekey_minutes']<=120,'换调加时应在 120 分钟内')]
     return [label for allowed,label in checks if not allowed]

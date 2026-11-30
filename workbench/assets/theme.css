@@ -18,6 +18,7 @@ button{font:inherit;color:var(--notation);cursor:pointer;background:none;border:
 .staff{display:grid;align-items:center;grid-template-columns:9.3rem minmax(0,1fr) 3rem;width:100%;gap:.75rem;border:0;border-top:1px solid var(--line);padding:.38rem .15rem;text-align:left;color:var(--ink)}
 .staff small{text-align:right}.staff i{position:relative;height:var(--note);background:repeating-linear-gradient(to right,var(--observed) 0 1px,transparent 1px 33.33%)}
 .staff i:after{content:"";position:absolute;left:var(--first);right:calc(100% - var(--last));height:5px;top:.55rem;background:var(--accent)}
+.staff i u{position:absolute;left:var(--first);right:calc(100% - var(--last));height:3px;top:1.02rem;background:var(--notation);text-decoration:none}
 .folio{display:grid;grid-template-columns:1fr 1fr;gap:2.2rem;margin-top:1.3rem;padding-top:.8rem;border-top:3px double var(--frame)}.annotations{border-left:1px solid var(--line);padding-left:1.4rem}
 .entry{display:flex;width:100%;justify-content:space-between;align-items:center;gap:.4rem;text-align:left;color:var(--ink);padding:.55rem .3rem;border:0;border-bottom:1px solid var(--line)}.entry small{display:block;color:var(--quiet)}.entry b{font-family:var(--number);color:var(--notation)}button[aria-pressed=true]{background:var(--tint)}
 dl{margin:0}dl div{display:grid;grid-template-columns:5rem 1fr;gap:1rem;border-bottom:1px dotted var(--line);padding:.18rem 0}dt,.empty{color:var(--quiet)}dd{margin:0}.causes{color:var(--notation)}

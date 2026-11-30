@@ -1,7 +1,8 @@
 def utility(score_sheet,request,context):
     coverage=len(context['style_matches'])/max(1,len(set(request['style'])))
-    reserve=(request['budget']-score_sheet['minutes'])/max(1,request['budget'])
-    margin=min(5,context['range_margin'])/5
+    minutes=context.get('effective_minutes',score_sheet['minutes'])
+    reserve=(request['budget']-minutes)/max(1,request['budget'])
+    margin=min(5,context.get('key_margin',context['range_margin']))/5
     return .60*coverage+.19*reserve+.13*margin+.08*score_sheet['unison'], {'time_reserve_fraction':reserve,'unison_ratio':score_sheet['unison']}
 
 
@@ -11,7 +12,7 @@ def postprocess(ranked, request):
     played=set()
     for score in ranked:
         notes=score.evidence
-        amount=notes['rehearsal_minutes']
+        amount=notes.get('effective_minutes',notes['rehearsal_minutes'])
         if amount>remaining:
             continue
         remaining-=amount

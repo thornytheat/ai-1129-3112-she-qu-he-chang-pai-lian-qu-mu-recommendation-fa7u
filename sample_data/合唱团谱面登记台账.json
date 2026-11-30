@@ -25,7 +25,9 @@
       "minutes": 32,
       "license": "公开",
       "unison": 0.2,
-      "language": "中文"
+      "language": "中文",
+      "transpose_limit": 2,
+      "rekey_minutes": 4
     }
   },
   {
@@ -54,7 +56,9 @@
       "minutes": 38,
       "license": "公开",
       "unison": 0.32,
-      "language": "中英双语"
+      "language": "中英双语",
+      "transpose_limit": 1,
+      "rekey_minutes": 5
     }
   },
   {
@@ -80,7 +84,9 @@
       "minutes": 17,
       "license": "公开",
       "unison": 0.44,
-      "language": "中文"
+      "language": "中文",
+      "transpose_limit": 2,
+      "rekey_minutes": 3
     }
   },
   {
@@ -108,7 +114,9 @@
       "minutes": 24,
       "license": "公开",
       "unison": 0.48,
-      "language": "中文"
+      "language": "中文",
+      "transpose_limit": 1,
+      "rekey_minutes": 3
     }
   },
   {
@@ -137,7 +145,9 @@
       "minutes": 35,
       "license": "团内",
       "unison": 0.3,
-      "language": "中文"
+      "language": "中文",
+      "transpose_limit": 3,
+      "rekey_minutes": 2
     }
   },
   {
@@ -166,7 +176,9 @@
       "minutes": 58,
       "license": "公开",
       "unison": 0.05,
-      "language": "中文"
+      "language": "中文",
+      "transpose_limit": 2,
+      "rekey_minutes": 4
     }
   },
   {
@@ -192,7 +204,9 @@
       "minutes": 21,
       "license": "公开",
       "unison": 0.22,
-      "language": "方言"
+      "language": "方言",
+      "transpose_limit": 2,
+      "rekey_minutes": 2
     }
   },
   {
@@ -361,7 +375,9 @@
       "minutes": 32,
       "license": "公开",
       "unison": 0.2,
-      "language": "中文"
+      "language": "中文",
+      "transpose_limit": 2,
+      "rekey_minutes": 4
     }
   },
   {

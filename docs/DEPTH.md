@@ -9,7 +9,7 @@
 | M1 | rehearsal_brief | 排练曲目单约束与归一化 | `src/choirfolio/rehearsal_brief/parsing.py` | `tests/test_rehearsal_brief.py` |
 | M2 | score_library | 按查询时间重建版本与隔离脏行 | `src/choirfolio/score_library/mapping.py` | `tests/test_score_library.py` |
 | M3 | repertoire_neighbors | 关键词和业务结构多路检索 | `src/choirfolio/repertoire_neighbors/matching.py` | `tests/test_repertoire_neighbors.py` |
-| M4 | voice_coverage | 业务硬约束与裁决理由 | `src/choirfolio/voice_coverage/rules.py` | `tests/test_voice_coverage.py` |
+| M4 | voice_coverage | 业务硬约束、裁决理由与入选谱开练调选择 | `src/choirfolio/voice_coverage/rules.py` | `tests/test_voice_coverage.py`、`tests/test_transposition.py` |
 | M5 | rehearsal_load | 业务价值重排和结果摘要 | `src/choirfolio/rehearsal_load/scoring.py` | `tests/test_rehearsal_load.py` |
 | M6 | conductor_notes | 批内守恒、基线对比与结果复核 | `src/choirfolio/conductor_notes/metrics.py` | `tests/test_conductor_notes.py` |
 

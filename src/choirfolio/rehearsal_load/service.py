@@ -43,7 +43,7 @@ def text_baseline(eligible,recall,top_k):
     return [key for key in recall.channels.get('text',()) if key in allowed][:top_k]
 
 
-TRADEOFF_FIELDS = (('range_margin', 'vocal_headroom'), ('rehearsal_minutes', 'rehearsal_needed'))
+TRADEOFF_FIELDS = (('range_margin', 'vocal_headroom', 'key_margin'), ('rehearsal_minutes', 'rehearsal_needed', 'effective_minutes'))
 
 
 def shortlist_tradeoffs(selection):
@@ -51,8 +51,8 @@ def shortlist_tradeoffs(selection):
     offering=selection.ordered
     for idea in offering:
         entry={'candidate':idea.key,'group':idea.group}
-        for key, label in TRADEOFF_FIELDS:
-            entry[label]=idea.evidence[key]
+        for key, label, preferred in TRADEOFF_FIELDS:
+            entry[label]=idea.evidence.get(preferred,idea.evidence[key])
         entry['rank_score']=round(idea.score,6)
         entry['business_weight']=round(idea.utility,6)
         cards.append(entry)
